@@ -2,225 +2,136 @@
 
 # Leonardo Rodrigues de Souza
 
-### Senior AI Engineer
+**Senior AI Engineer** · guardrails, small specialized models and evaluation for LLM systems in production
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-leonardo--ia-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/leonardo-ia)
-[![Email](https://img.shields.io/badge/Email-rdsouza.leonardo-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:rdsouza.leonardo@gmail.com)
-![Location](https://img.shields.io/badge/Remote-Global-00C853?style=for-the-badge&logo=googleearth&logoColor=white)
+Manaus, Brazil · remote
 
-<br/>
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=58A6FF&center=true&vCenter=true&random=false&width=600&lines=Building+Resilient+AI+Systems+at+Scale;GenAI+%7C+NLP+Security+%7C+MLOps;LLM+Evals+%7C+Judge+Panels+%7C+Synthetic+Data;1st+Place+%E2%80%93+Brazilian+ML+Olympiad+2024" alt="Typing SVG" />
+[LinkedIn](https://www.linkedin.com/in/leonardo-ia) · [Email](mailto:rdsouza.leonardo@gmail.com)
 
 </div>
 
 ---
 
-## `> whoami`
+## What I do
 
-AI/ML Engineer building **mission-critical GenAI systems** in regulated fintech environments.
+I build the safety and governance layer around LLM products in a regulated fintech: the service that decides, on every message, whether it is on-topic, safe, free of personal data and not an attack.
 
-- 🛡️ Designing **LLM security middleware** — adversarial defense, PII anonymization, prompt lifecycle auditing
-- ⚖️ Building **LLM evaluation systems** — judge panels, custom quality/safety metrics, regression evals for prompts and models
-- 🧬 **Synthetic data generation** pipelines to fine-tune classifiers where real labeled data is scarce or sensitive
-- 📉 Cut **85% inference costs** by replacing managed services with in-house distilled models
-- 🚀 Built **RTGen** (INPI-registered software) — GenAI report generation **39x faster** than human baseline
-- 🎓 **M.Sc. Computer Science** + **B.Sc. Statistics** — Federal University of Amazonas
+My bias is toward **small models that I train and serve myself** over calling a large LLM for every decision. They are faster, cheaper, auditable, and they keep sensitive text out of third-party APIs.
 
----
-
-## `> featured-work`
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### 🛡️ GenAI Security Middleware
-**Banco Cora — Fintech**
-
-End-to-end security layer for LLM interactions in a regulated banking environment.
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
-
-`Red Teaming` `NER/PII` `Prompt Injection Defense` `Synthetic Data` `Fine-tuning`
-
-**95%** attack detection · **96%** PII accuracy · **14** sensitive data types
-
-</td>
-<td width="50%" valign="top">
-
-### 📄 RTGen — AI Report Generator
-**Registered Software (INPI)**
-
-GenAI-powered technical report generation system using RAG architecture.
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![LlamaIndex](https://img.shields.io/badge/LlamaIndex-8B5CF6?style=flat-square&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![GCP](https://img.shields.io/badge/GCP-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
-
-`RAG` `Document Generation` `Automation`
-
-**39x** faster than human · **15%** OpEx savings
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 🥇 Toxic Language Detection
-**1st Place — Brazilian ML Olympiad 2024**
-
-Optimized BERT model that outperformed commercial LLM-based solutions for toxic language detection in PT-BR.
-
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![HuggingFace](https://img.shields.io/badge/HuggingFace-FFD21E?style=flat-square&logo=huggingface&logoColor=black)
-
-`BERT` `Fine-tuning` `NLP` `LoRA`
-
-**1st place** · Cost-efficient · Beat commercial LLMs
-
-</td>
-<td width="50%" valign="top">
-
-### 📉 NLP FinOps Pipeline
-**Instituto de Pesquisas Eldorado**
-
-Re-engineered NLP inference pipelines replacing expensive managed services with distilled in-house models.
-
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
-![MLflow](https://img.shields.io/badge/MLflow-0194E2?style=flat-square&logo=mlflow&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-FF9900?style=flat-square&logoColor=white)
-
-`Model Distillation` `MLOps` `CI/CD`
-
-**85%** cost reduction · **92%+** accuracy maintained
-
-</td>
-</tr>
-</table>
+- **Guardrails in the request path**: relevancy, safety, prompt injection and PII, running in parallel with explicit time budgets, fallbacks and fail-open that is always visible to the caller.
+- **Fine-tuned detectors on synthetic data**: when real labeled data is scarce or too sensitive to touch (LGPD), I generate the corpus, have a panel of LLM judges label it, and measure on slices the model never saw.
+- **Evaluation as engineering**: hold-outs by scope and by generator, out-of-distribution slices, calibration, and "what this number does not measure" written next to every metric.
+- **AI governance data**: audit tables over LLM gateway traffic that answer who is sending what to which model, without ever persisting prompt content.
 
 ---
 
-## `> tech-stack`
+## Selected work
 
-<table>
-<tr>
-<td valign="top" width="50%">
+### LLM guardrails platform · Cora
 
-#### Core Engineering
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
-![Pydantic](https://img.shields.io/badge/Pydantic-E92063?style=flat-square&logo=pydantic&logoColor=white)
+Security middleware between the bank's AI products and the models they call. Four independent modules behind one async API (FastAPI), each with its own provider, timeout, retry policy and circuit breaker. A module that cannot answer never fails silently: the response says which check was skipped.
 
-#### GenAI & NLP Security
-![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
-![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
-![LlamaIndex](https://img.shields.io/badge/LlamaIndex-8B5CF6?style=flat-square&logoColor=white)
-![vLLM](https://img.shields.io/badge/vLLM-FF6F00?style=flat-square&logoColor=white)
-![Pinecone](https://img.shields.io/badge/Pinecone-000000?style=flat-square&logoColor=white)
-![FAISS](https://img.shields.io/badge/FAISS-3B5998?style=flat-square&logo=meta&logoColor=white)
+- **PII detection and masking**: GLiNER-based span detector for 55 classes of Brazilian personal data (documents, contact, address, banking, LGPD-sensitive). Retrained to handle text that is not prose, such as JSON payloads, logs and tool output, where the previous version lost recall.
+- **Prompt injection and jailbreak**: DeBERTa-v3-large fine-tuned for Brazilian Portuguese. F1 0.96 on test and 0.98 on hold-out.
+- **Relevancy without an LLM call**: replaced an LLM-as-judge with a 2B decision model (LoRA plus a calibrated head) that takes the assistant's scope as input, so one model serves any product without retraining. F1 0.92 on out-of-distribution scopes, with median latency around half a second in production.
+- **Serving**: GPU inference endpoints that autoscale on pending requests, custom handlers, and a chain of fallbacks across providers for the modules that have one.
 
-**Models:** `Gemini` `GPT` `LLaMA` `Claude` `BERT` `GLiNER` `Grok`
+`Python` `FastAPI` `PyTorch` `Transformers` `GLiNER` `PEFT/LoRA` `Hugging Face Inference Endpoints` `Kubernetes` `PostgreSQL`
 
-**Techniques:** `Fine-tuning (LoRA/QLoRA)` `RAG` `Synthetic Data Generation` `Red Teaming` `Purple Teaming`
+### AI audit and governance lakehouse · Cora
 
-**Evaluation:** `LLM-as-a-Judge` `Judge Panels` `Custom Eval Metrics` `Regression Evals` `Benchmark Design`
+Hourly pipeline that scans LLM gateway logs for personal data and publishes governance tables: PII findings per key and per scope, model lifecycle, and the people directory behind each API key.
 
-</td>
-<td valign="top" width="50%">
+- **Content is never persisted.** Only counts per class, scores and a hash of the text leave the process; a contract test fails the build if that regresses.
+- **Typed contracts and append-only manifests**: every partition is written from a declared schema, and previous snapshots are archived, not overwritten.
+- **Built to survive**: checkpointing against node eviction, global deduplication of text fragments (87% less inference), and a client paced to the endpoint's autoscaling.
 
-#### Machine Learning & Data Science
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
+`Python` `Airflow` `Athena` `Parquet` `S3` `Glue`
 
-**Methods:** `Bayesian Inference` `A/B Testing` `SHAP` `Classification` `Regression` `Hybrid Filtering`
+### Observability for guardrails
 
-#### Infrastructure & MLOps
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-![ArgoCD](https://img.shields.io/badge/ArgoCD-EF7B4D?style=flat-square&logo=argo&logoColor=white)
-![GCP](https://img.shields.io/badge/GCP-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-FF9900?style=flat-square&logoColor=white)
-![Azure](https://img.shields.io/badge/Azure-0078D4?style=flat-square&logoColor=white)
-![HuggingFace](https://img.shields.io/badge/HuggingFace-FFD21E?style=flat-square&logo=huggingface&logoColor=black)
+A guardrail that fails open returns 200, so HTTP error rate says nothing. I built the signals that do: per-module "passed without analysis" counters, dependency monitors per provider, and alert messages written for whoever is on call at 3 a.m. (what happened, impact, when it fires, what to do).
 
-#### Observability
-![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
-![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
-![MLflow](https://img.shields.io/badge/MLflow-0194E2?style=flat-square&logo=mlflow&logoColor=white)
-![LangSmith](https://img.shields.io/badge/LangSmith-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
+`Datadog` `Grafana` `Prometheus`
 
-</td>
-</tr>
-</table>
+### RTGen · registered software (INPI)
+
+RAG-based technical report generation, **39x faster** than the human baseline, with 15% OpEx savings.
+
+`LlamaIndex` `Docker` `GCP`
+
+### Toxic language detection · 1st place, Brazilian ML Olympiad 2024
+
+An optimized BERT that outperformed commercial LLM-based solutions on toxic language detection in Brazilian Portuguese.
+
+`PyTorch` `BERT` `LoRA`
+
+### NLP FinOps · Instituto de Pesquisas Eldorado
+
+Re-engineered NLP inference pipelines, replacing managed services with distilled in-house models: **85% lower cost** while keeping accuracy above 92%.
+
+`Kubernetes` `MLflow` `AWS`
 
 ---
 
-## `> experience`
+## Stack
 
-### 🏦 Banco Cora — Fintech
-**AI Engineer & Solutions Architect** · `2025 — Present`
-
-> Security middleware for Generative AI in a highly regulated financial environment
-
-- Designed async processing core for message interception with LLM provider decoupling
-- Led Red Teaming strategies and fine-tuning for adversarial attack detection (Jailbreaks/Prompt Injection)
-- Built **synthetic data generation** pipelines to fine-tune detection models where real labeled data is scarce or too sensitive to use (LGPD)
-- Architected **LLM evaluation framework** — judge panels (LLM-as-a-Judge) with custom metrics for continuous quality and safety assessment of prompts, models and guardrails
-- Built proprietary NER models for real-time anonymization of 14 sensitive data types (LGPD compliance)
-- Established Tracing/Logging standards for full prompt lifecycle auditability
-
-### 📡 Instituto de Pesquisas Eldorado — Telecom & Innovation
-**Senior Software Analyst** · `2021 — 2025`
-
-> AI solutions for global tech players focused on ROI maximization
-
-- Re-engineered NLP pipelines: **85% cost reduction** replacing managed services with distilled models (92%+ accuracy)
-- Created **RTGen** (INPI-registered): GenAI report system **39x faster** than human, **15% OpEx savings**
-- Optimized recommendation algorithms (Hybrid Filtering): **3% CTR uplift** on end-user engagement
-- Structured scalable ETL/ELT pipelines and CI/CD for ML with scientific reproducibility
+| Area | Tools |
+|---|---|
+| **Models and training** | PyTorch, Transformers, PEFT (LoRA/QLoRA), GLiNER, DeBERTa, BERT, small LLMs as decision models |
+| **LLM systems** | Gemini, GPT, Claude, LiteLLM gateway, LangGraph, LlamaIndex, RAG, structured outputs |
+| **Evaluation and data** | LLM-as-a-judge panels, synthetic data generation, hold-out and OOD design, calibration, red teaming |
+| **Backend** | Python, FastAPI, asyncio, Pydantic, PostgreSQL, Redis |
+| **Data** | Airflow, Athena, Parquet, S3, Glue |
+| **Infra and MLOps** | Docker, Kubernetes, ArgoCD, GitHub Actions, Hugging Face Inference Endpoints, GCP, AWS |
+| **Observability** | Datadog, Grafana, Prometheus, MLflow |
 
 ---
 
-## `> achievements`
+## Experience
 
-| | Achievement | Year |
-|:---:|:---|:---:|
-| 🥇 | **1st Place — Brazilian Machine Learning Olympiad** — Toxic language detection, outperforming commercial LLMs with optimized BERT | 2024 |
-| 🏆 | **EldFlash Award** — E2E architecture with LLMs for strategic risk metric | 2025 |
-| 🌟 | **Eldorado Excellence Award** — LLM automation architecture with high ROI | 2024 |
-| 📄 | **Registered Software (INPI)** — Author of **RTGen**, AI-powered report generation | 2024 |
-| ⚡ | **EldFlash Award** — Tracking and resolution of critical pipeline failure | 2022 |
-| 🎓 | **M.Sc. Computer Science** — Federal University of Amazonas | 2021 |
-| 📊 | **B.Sc. Statistics** — Federal University of Amazonas | 2019 |
+**Cora · AI Engineer and Solutions Architect** · 2025 to present
+
+Security and governance for Generative AI in a regulated financial environment.
+
+- Designed the async guardrails core, with provider decoupling, per-request time budgets and fallback chains
+- Trained and shipped the in-house PII, prompt injection and relevancy models, from synthetic corpus to GPU serving
+- Built the LLM evaluation framework: judge panels with custom metrics for prompts, models and guardrails
+- Built the audit pipeline and governance tables over LLM gateway traffic, with LGPD constraints enforced in code
+- Set the observability and alerting standards for the guardrails service
+
+**Instituto de Pesquisas Eldorado · Senior Software Analyst** · 2021 to 2025
+
+AI solutions for global tech companies, focused on return on investment.
+
+- Re-engineered NLP pipelines: 85% cost reduction with distilled models (92%+ accuracy)
+- Created RTGen (INPI-registered): GenAI report system 39x faster than human, 15% OpEx savings
+- Optimized recommendation algorithms (hybrid filtering): 3% CTR uplift
+- Structured ETL/ELT pipelines and CI/CD for ML with scientific reproducibility
+
+---
+
+## Recognition
+
+| Year | |
+|:---:|:---|
+| 2025 | **EldFlash Award**: end-to-end LLM architecture for a strategic risk metric |
+| 2024 | **1st place, Brazilian Machine Learning Olympiad**: toxic language detection |
+| 2024 | **Eldorado Excellence Award**: LLM automation architecture with high ROI |
+| 2024 | **Registered software (INPI)**: author of RTGen |
+| 2022 | **EldFlash Award**: tracking and resolution of a critical pipeline failure |
+| 2021 | **M.Sc. Computer Science**, Federal University of Amazonas |
+| 2019 | **B.Sc. Statistics**, Federal University of Amazonas |
 
 ---
 
 <div align="center">
 
-<img src="https://streak-stats.demolab.com/?user=lrdsouza&theme=github-dark-blue&hide_border=true&background=0d1117&stroke=30363d&ring=58A6FF&fire=58A6FF&currStreakLabel=58A6FF" alt="GitHub Streak"/>
+<img src="https://ghchart.rshah.org/58A6FF/lrdsouza" alt="Contribution calendar" width="80%"/>
 
 <br/><br/>
 
-<img src="https://ghchart.rshah.org/58A6FF/lrdsouza" alt="Contribution Calendar" width="80%"/>
-
-<br/><br/>
-
-[![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/leonardo-ia)
-[![Gmail](https://img.shields.io/badge/-Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:rdsouza.leonardo@gmail.com)
-
-<br/>
-
-<sub>💬 Open to conversations about GenAI security, MLOps and production LLM systems</sub>
+Open to conversations about guardrails, small models in production and LLM evaluation.
+FPV builder in my spare time.
 
 </div>
